@@ -1,0 +1,12 @@
+services:
+  backend:
+    build: .
+    container_name: cute-to-do-app-backend
+    command: python manage.py runserver 0.0.0.0:8001
+    volumes:
+      - ./core:/app
+    ports:
+      - "8001:8001"
+    environment:
+      - SECRET_KEY=django-insecure-07ilrhjmg2*9=)8-i8!rc&g_ilv6o^rnnq*u40(t!&3rl1*83b
+      - DEBUG=True
