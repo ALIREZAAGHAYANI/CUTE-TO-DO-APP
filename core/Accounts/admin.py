@@ -11,6 +11,7 @@ class ProfileInline(admin.StackedInline):
     model= Profile
     extra= 0
 
+@admin.register(User)
 class CustomUserAdmin(UserAdmin):
     model= User
     inlines= (ProfileInline,)
@@ -57,6 +58,7 @@ class CustomUserAdmin(UserAdmin):
     )
     add_form = CustomUserCreationForm
 
+@admin.register(Profile)
 class CustomProfileAdmin(admin.ModelAdmin):
     model = Profile
 
@@ -99,6 +101,3 @@ class CustomProfileAdmin(admin.ModelAdmin):
             )
         return "-"
     profile_image_preview.short_description = "Image"
-
-admin.site.register(User, CustomUserAdmin)
-admin.site.register(Profile, CustomProfileAdmin)
