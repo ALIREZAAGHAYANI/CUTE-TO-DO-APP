@@ -4,7 +4,6 @@ from .models import User
 
 # Create your forms here.
 
-
 class CustomUserCreationForm(forms.ModelForm):
 
     password1 = forms.CharField(
